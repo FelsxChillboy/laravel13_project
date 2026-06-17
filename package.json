@@ -1,0 +1,12 @@
+{
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -n backend,frontend -c blue,green \"cd backend && php artisan serve\" \"cd frontend && npm run dev\"",
+    "setup": "cd backend && cp .env.example .env && php artisan key:generate && php artisan migrate && php artisan storage:link && cd ../frontend && cp .env.example .env.local && npm install",
+    "build": "cd frontend && npm run build",
+    "test": "cd backend && php artisan test"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0"
+  }
+}
