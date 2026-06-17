@@ -27,5 +27,13 @@ export const newsSchema = z.object({
   konten: z.string().min(1, 'Konten harus diisi'),
 })
 
+export const legalProductSchema = z.object({
+  judul: z.string().min(1, 'Judul harus diisi').max(255),
+  deskripsi: z.string().optional(),
+  link: z.string().min(1, 'Link harus diisi'),
+  status: z.enum(['draft', 'published']),
+})
+
 export type ContactFormData = z.infer<typeof contactSchema>
 export type NewsFormData = z.infer<typeof newsSchema>
+export type LegalProductFormData = z.infer<typeof legalProductSchema>

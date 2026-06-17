@@ -11,6 +11,7 @@ import {
   Image,
   MessageSquare,
   Building2,
+  Scale,
   ArrowLeft,
   LogOut,
 } from 'lucide-react'
@@ -22,6 +23,7 @@ const sidebarLinks = [
   { href: '/admin/news', label: 'Berita', icon: Newspaper },
   { href: '/admin/categories', label: 'Kategori', icon: FolderTree },
   { href: '/admin/galleries', label: 'Gallery', icon: Image },
+  { href: '/admin/legal-products', label: 'Produk Hukum', icon: Scale },
   { href: '/admin/contacts', label: 'Pesan Kontak', icon: MessageSquare },
   { href: '/admin/profile', label: 'Profil Organisasi', icon: Building2 },
 ]

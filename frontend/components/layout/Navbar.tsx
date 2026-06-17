@@ -14,6 +14,7 @@ const navLinks = [
   { href: '/profil', label: 'Profil' },
   { href: '/berita', label: 'Berita' },
   { href: '/gallery', label: 'Gallery' },
+  { href: '/produk-hukum', label: 'Produk Hukum' },
   { href: '/kontak', label: 'Kontak' },
 ]
 

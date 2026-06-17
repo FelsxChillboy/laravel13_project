@@ -13,6 +13,8 @@ use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\GalleryController as AdminGalleryController;
 use App\Http\Controllers\Admin\ContactController as AdminContactController;
 use App\Http\Controllers\Admin\ProfileController as AdminProfileController;
+use App\Http\Controllers\Api\LegalProductController as ApiLegalProductController;
+use App\Http\Controllers\Admin\LegalProductController as AdminLegalProductController;
 
 Route::post('/login', [AuthController::class, 'login'])->name('api.login');
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth:sanctum')->name('api.logout');
@@ -23,6 +25,8 @@ Route::get('/profile', [ProfileController::class, 'index'])->name('api.profile')
 Route::get('/news', [NewsController::class, 'index'])->name('api.news.index');
 Route::get('/news/{slug}', [NewsController::class, 'show'])->name('api.news.show');
 Route::get('/galleries', [GalleryController::class, 'index'])->name('api.galleries.index');
+Route::get('/legal-products', [ApiLegalProductController::class, 'index'])->name('api.legal-products.index');
+Route::get('/legal-products/{legalProduct}', [ApiLegalProductController::class, 'show'])->name('api.legal-products.show');
 Route::get('/contacts', [ContactController::class, 'index'])->name('api.contacts.index');
 Route::post('/contacts', [ContactController::class, 'store'])->name('api.contacts.store');
 
@@ -53,4 +57,10 @@ Route::prefix('admin')->middleware(['auth:sanctum', 'admin'])->group(function ()
 
     Route::get('/profile', [AdminProfileController::class, 'edit'])->name('api.admin.profile.edit');
     Route::post('/profile', [AdminProfileController::class, 'update'])->name('api.admin.profile.update');
+
+    Route::get('/legal-products', [AdminLegalProductController::class, 'index'])->name('api.admin.legal-products.index');
+    Route::post('/legal-products', [AdminLegalProductController::class, 'store'])->name('api.admin.legal-products.store');
+    Route::get('/legal-products/{legalProduct}', [AdminLegalProductController::class, 'edit'])->name('api.admin.legal-products.show');
+    Route::put('/legal-products/{legalProduct}', [AdminLegalProductController::class, 'update'])->name('api.admin.legal-products.update');
+    Route::delete('/legal-products/{legalProduct}', [AdminLegalProductController::class, 'destroy'])->name('api.admin.legal-products.destroy');
 });

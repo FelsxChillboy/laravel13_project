@@ -97,7 +97,16 @@ export default function ProfilPage() {
                 </svg>
                 <h3 className="text-h3 font-semibold">Misi</h3>
               </div>
-              <p className="text-muted-foreground">{data.misi}</p>
+              <div className="space-y-3">
+                {(data.misi || '').split('\n').filter(Boolean).map((item, i) => (
+                  <div key={i} className="flex items-start gap-3">
+                    <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary">
+                      {i + 1}
+                    </span>
+                    <p className="pt-1 text-muted-foreground">{item}</p>
+                  </div>
+                ))}
+              </div>
             </motion.div>
           </motion.div>
 
