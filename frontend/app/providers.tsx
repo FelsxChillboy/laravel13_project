@@ -1,7 +1,5 @@
 'use client'
 
-'use client'
-
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { ThemeProvider } from 'next-themes'
 import { useEffect, useState } from 'react'
@@ -23,7 +21,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
   )
 
   useEffect(() => {
-    useAuthStore.getState().loadFromStorage()
+    useAuthStore.getState().checkAuth()
   }, [])
 
   return (

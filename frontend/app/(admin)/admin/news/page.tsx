@@ -26,7 +26,7 @@ interface NewsItem {
   id: number
   judul: string
   slug: string
-  kategori: string
+  kategori: { id: number; nama: string } | null
   penulis: string
   status: string
   thumbnail: string | null
@@ -144,7 +144,7 @@ export default function NewsPage() {
                           <span className="font-medium">{item.judul}</span>
                         </div>
                       </TableCell>
-                      <TableCell>{item.kategori}</TableCell>
+                      <TableCell>{item.kategori?.nama ?? '-'}</TableCell>
                       <TableCell>{item.penulis}</TableCell>
                       <TableCell>
                         <span

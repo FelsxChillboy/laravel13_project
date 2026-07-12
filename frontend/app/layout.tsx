@@ -12,11 +12,8 @@ const instrumentSerif = Instrument_Serif({
 })
 
 export async function generateMetadata(): Promise<Metadata> {
-  const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api'
-  const baseUrl = apiUrl.replace('/api', '')
-
   try {
-    const res = await fetch(`${apiUrl}/profile`, { next: { revalidate: 300 } })
+    const res = await fetch(`${process.env.NEXT_PUBLIC_VERCEL_URL ? `https://${process.env.NEXT_PUBLIC_VERCEL_URL}` : 'http://localhost:3000'}/api/profile`, { next: { revalidate: 300 } })
     const json = await res.json()
     const profile = json?.data
 
@@ -26,7 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title: profile.nama_organisasi,
       description: `Profil resmi ${profile.nama_organisasi} — ${profile.visi || 'Wadah kaderisasi mahasiswa Islam.'}`,
       icons: {
-        icon: profile.favicon ? `${baseUrl}/storage/${profile.favicon}` : '/favicon.svg',
+        icon: profile.favicon ? `/${profile.favicon}` : '/favicon.svg',
       },
     }
   } catch {

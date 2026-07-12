@@ -72,7 +72,7 @@ export default function CreateNewsPage() {
     try {
       const fd = new FormData()
       fd.append('judul', form.judul)
-      fd.append('kategori_id', form.kategori_id)
+      if (form.kategori_id) fd.append('kategori_id', form.kategori_id)
       fd.append('penulis', form.penulis)
       fd.append('status', form.status)
       fd.append('excerpt', form.excerpt)
